@@ -77,7 +77,7 @@ code { font-family: var(--font-mono); font-size: 0.92em; color: var(--text-displ
 .muted { color: var(--text-secondary); }
 
 /* Instrument-panel labels: Space Mono, all caps, wide tracking. */
-h2, h3, .group-label, .field > span, .slider > span, .meters span, .colors .bg, .drop small {
+h2, h3, .group-label, .field > span, .field > label, .slider > span, .meters span, .colors .bg, .drop small {
     margin: 0;
     font: 400 11px/1.2 var(--font-mono);
     letter-spacing: 0.08em;
