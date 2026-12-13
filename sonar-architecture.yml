@@ -12,9 +12,14 @@ perspectives:
     groups:
       - label: web
         patterns: ["web/**"]
-      # What users load: the npm entry, the drop-in script and the element's registration.
-      - label: entry
-        patterns: ["src/index*", "src/element/standalone*", "src/element/register*"]
+      # What users load: the drop-in script, the element's registration and the npm entry. One pattern per
+      # layer: SonarQube deprecates several.
+      - label: standalone
+        patterns: ["src/element/standalone*"]
+      - label: register
+        patterns: ["src/element/register*"]
+      - label: index
+        patterns: ["src/index*"]
       - label: ai
         patterns: ["src/ai/**"]
       - label: element
@@ -36,20 +41,23 @@ perspectives:
       - label: version
         patterns: ["src/version*"]
     constraints:
-      - { from: web, to: entry }
+      - { from: web, to: index }
       - { from: web, to: ai }
       - { from: web, to: element }
       - { from: web, to: sources }
       - { from: web, to: formula }
-      - { from: entry, to: element }
-      - { from: entry, to: swarm }
-      - { from: entry, to: runtime }
-      - { from: entry, to: backends }
-      - { from: entry, to: sources }
-      - { from: entry, to: formula }
-      - { from: entry, to: audio }
-      - { from: entry, to: looks }
-      - { from: entry, to: version }
+      - { from: standalone, to: index }
+      - { from: standalone, to: element }
+      - { from: register, to: element }
+      - { from: index, to: element }
+      - { from: index, to: swarm }
+      - { from: index, to: runtime }
+      - { from: index, to: backends }
+      - { from: index, to: sources }
+      - { from: index, to: formula }
+      - { from: index, to: audio }
+      - { from: index, to: looks }
+      - { from: index, to: version }
       - { from: ai, to: element }
       - { from: ai, to: formula }
       - { from: element, to: swarm }
