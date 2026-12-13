@@ -1,0 +1,71 @@
+# The layers of AGENTS.md as SonarQube Cloud checks them, in every analysis and pull request.
+# Format: https://docs.sonarsource.com/sonarqube-cloud/architecture-analysis/code-signatures
+#
+# `constraints` is an allow-list: despite the name, each entry ALLOWS one layer to use another, and
+# anything not listed is a deviation. It holds the dependencies that exist today, so a new one shows up
+# in review. Adding it is fine if it points down; add the line here in the same pull request.
+# `foo*` covers the file with or without its extension. The most specific pattern wins.
+perspectives:
+  - label: Intended architecture
+    language: ts
+    qualifiers: file
+    groups:
+      - label: web
+        patterns: ["web/**"]
+      # What users load: the npm entry, the drop-in script and the element's registration.
+      - label: entry
+        patterns: ["src/index*", "src/element/standalone*", "src/element/register*"]
+      - label: ai
+        patterns: ["src/ai/**"]
+      - label: element
+        patterns: ["src/element/**"]
+      - label: swarm
+        patterns: ["src/swarm*"]
+      - label: runtime
+        patterns: ["src/runtime/**"]
+      - label: backends
+        patterns: ["src/backends/**"]
+      - label: sources
+        patterns: ["src/sources/**"]
+      - label: formula
+        patterns: ["src/formula/**"]
+      - label: audio
+        patterns: ["src/audio/**"]
+      - label: looks
+        patterns: ["src/looks*"]
+      - label: version
+        patterns: ["src/version*"]
+    constraints:
+      - { from: web, to: entry }
+      - { from: web, to: ai }
+      - { from: web, to: element }
+      - { from: web, to: sources }
+      - { from: web, to: formula }
+      - { from: entry, to: element }
+      - { from: entry, to: swarm }
+      - { from: entry, to: runtime }
+      - { from: entry, to: backends }
+      - { from: entry, to: sources }
+      - { from: entry, to: formula }
+      - { from: entry, to: audio }
+      - { from: entry, to: looks }
+      - { from: entry, to: version }
+      - { from: ai, to: element }
+      - { from: ai, to: formula }
+      - { from: element, to: swarm }
+      - { from: element, to: backends }
+      - { from: element, to: sources }
+      - { from: element, to: formula }
+      - { from: element, to: looks }
+      - { from: swarm, to: runtime }
+      - { from: swarm, to: backends }
+      - { from: swarm, to: sources }
+      - { from: swarm, to: audio }
+      - { from: swarm, to: looks }
+      - { from: runtime, to: backends }
+      - { from: backends, to: sources }
+      - { from: backends, to: formula }
+      - { from: backends, to: audio }
+      - { from: backends, to: looks }
+      - { from: sources, to: formula }
+      - { from: formula, to: audio }
