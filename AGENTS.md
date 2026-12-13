@@ -29,7 +29,7 @@ src/looks.ts    what a swarm can look like (colors, sizes, defaults) as plain da
 are pure — no DOM, no three.js — and fully unit-tested. Keep them that way. (`sources/model.ts` and
 `sources/animation.ts` load and play 3D models, so they do use three.js.)
 
-`sonar-architecture.yml` is this same list as SonarQube Cloud checks it: the dependencies between layers
+`sonar-architecture.yml` is this same list (plus `version.ts`) as SonarQube Cloud checks it: the dependencies between layers
 that exist today. A new one has to point down, and its line goes there in the same pull request.
 
 ## Rules
