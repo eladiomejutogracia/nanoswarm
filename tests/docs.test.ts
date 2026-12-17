@@ -52,6 +52,7 @@ describe('README', () => {
 describe('examples', () => {
     it.each(examples)('%s is a page a browser can open', (_, html) => {
         expect(html.trimStart().toLowerCase().startsWith('<!doctype html>')).toBe(true);
+        expect(html).toMatch(/<html lang="[a-z-]+">/i);
         expect(html).toContain(`<script src="${SCRIPT_URL}"></script>`);
         expect(html).toContain('<meta name="viewport"'); // or phones render it at 980px
         expect(html).toMatch(/nano-swarm \{ height: 100vh \}/); // or it is a 240px strip

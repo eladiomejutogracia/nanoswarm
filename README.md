@@ -223,8 +223,9 @@ src/
   sources/   formulas, motions (flow calibration), models, particle params
   audio/     Web Audio input, bands + spectrum
   backends/  physics, GPU and CPU backends, backend selection
-  runtime/   pointer, auto quality, camera tilt
+  runtime/   camera moves, pointer, auto quality, shader errors
   swarm.ts   the engine behind the element
+  looks.ts   what a swarm can look like (colors, sizes, defaults) as plain data
 examples/    the built-in creations, one page with one <nano-swarm> per file
 .claude/skills/nanoswarm/   the AI skill (SKILL.md + check.mjs), generated
 web/         the playground

@@ -326,7 +326,7 @@ function savePage(): void {
     const title = attr('title') || 'NanoSwarm';
     const background = readOptions(attr).look.background;
     const page = `<!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -99,7 +99,7 @@
                 <small>GLB · GLTF · OBJ · STL · PLY</small>
             </label>
             <form id="model-url-form" class="field model-url">
-                <span>URL</span>
+                <label for="model-url">URL</label>
                 <input id="model-url" type="url" placeholder="…or paste a model's address" spellcheck="false" autocomplete="off" aria-label="Model URL" />
             </form>
             <div class="model-extra">
@@ -112,9 +112,9 @@
             <h2>Look</h2>
             <div id="palettes" class="swatches" role="group" aria-label="Color sets"></div>
             <div class="colors">
-                <label title="Bottom (c = 0)"><input id="color-0" type="color" /></label>
-                <label title="Middle"><input id="color-1" type="color" /></label>
-                <label title="Top (c = 1)"><input id="color-2" type="color" /></label>
+                <label title="Bottom (c = 0)"><input id="color-0" type="color" aria-label="Bottom color" /></label>
+                <label title="Middle"><input id="color-1" type="color" aria-label="Middle color" /></label>
+                <label title="Top (c = 1)"><input id="color-2" type="color" aria-label="Top color" /></label>
                 <label title="Background" class="bg"><input id="background" type="color" /> Background</label>
             </div>
             <label class="check"><span>Solid <small>Opaque, shaded — good for 3D models</small></span><input id="solid" type="checkbox" /></label>
