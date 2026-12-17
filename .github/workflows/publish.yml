@@ -30,7 +30,7 @@ jobs:
           cache: npm
       - name: Release tag must match package.json
         run: test "v$(node -p "require('./package.json').version")" = "${{ github.event.release.tag_name }}"
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - run: cd .claude/skills && zip -r ../../nanoswarm-skill.zip nanoswarm
       - run: gh release upload "${{ github.event.release.tag_name }}" dist/nano-swarm.js nanoswarm-skill.zip --clobber
@@ -51,7 +51,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           registry-url: https://registry.npmjs.org
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
