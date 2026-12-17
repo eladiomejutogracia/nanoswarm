@@ -51,14 +51,14 @@
     "three": ">=0.172.0 <0.188.0"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@types/three": "0.187.0",
-    "@vitest/browser-playwright": "5.1.1",
-    "playwright": "1.65.1",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.65.2",
     "three": "0.187.0",
     "typescript": "7.0.2",
-    "vite": "8.3.8",
-    "vitest": "5.1.1"
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
   },
   "keywords": [
     "particles",
