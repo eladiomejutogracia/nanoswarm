@@ -414,16 +414,16 @@ function parseFormula(source) {
 * so the CPU and GPU backends draw the same pattern. (The usual
 * fract(sin(x) * 43758.5) hash depends on each GPU's float precision.)
 */
-var K1 = 2376512323;
-var K2 = 3625334849;
-var K3 = 3407524639;
-var K4 = 1540483477;
+var K1 = 0x8da6b343;
+var K2 = 0xd8163841;
+var K3 = 0xcb1ab31f;
+var K4 = 0x5bd1e995;
 /** Integer lattice point → [0, 1). */
 function latticeHash(ix, iy, iz) {
 	let h = Math.imul(ix | 0, K1) ^ Math.imul(iy | 0, K2) ^ Math.imul(iz | 0, K3);
 	h = Math.imul(h ^ h >>> 13, K4);
 	h ^= h >>> 15;
-	return (h & 16777215) / 16777216;
+	return (h & 0xffffff) / 16777216;
 }
 var fade = (t) => t * t * (3 - 2 * t);
 var lerp = (a, b, t) => a + (b - a) * t;
@@ -643,7 +643,7 @@ var R2_B = .5698402909980532;
 function mulberry32(seed) {
 	let a = seed >>> 0;
 	return () => {
-		a = a + 1831565813 >>> 0;
+		a = a + 0x6d2b79f5 >>> 0;
 		let t = a;
 		t = Math.imul(t ^ t >>> 15, t | 1);
 		t ^= t + Math.imul(t ^ t >>> 7, t | 61);
@@ -790,8 +790,8 @@ function calibrateFlow(formula, seed = 11) {
 * covered far more time than the typical trajectory in the same step count.
 */
 function stillTrajectories(sample, weights, owners, n) {
-	const min = new Float64Array(n * 3).fill(Infinity);
-	const max = new Float64Array(n * 3).fill(-Infinity);
+	const min = new Float64Array(n * 3).fill(1e400);
+	const max = new Float64Array(n * 3).fill(-1e400);
 	const time = new Float64Array(n);
 	for (let i = 0; i < owners.length; i++) {
 		time[owners[i]] += weights[i];
@@ -853,14 +853,14 @@ function pickWeighted(points, weights, count, random) {
 }
 function bounds(points) {
 	const min = [
-		Infinity,
-		Infinity,
-		Infinity
+		1e400,
+		1e400,
+		1e400
 	];
 	const max = [
-		-Infinity,
-		-Infinity,
-		-Infinity
+		-1e400,
+		-1e400,
+		-1e400
 	];
 	for (let i = 0; i < points.length; i += 3) for (let a = 0; a < 3; a++) {
 		min[a] = Math.min(min[a], points[i + a]);
